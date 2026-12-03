@@ -9,7 +9,7 @@
 <title>يزن | مونتير فيديو</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="description" content="يزن، مونتير فيديوهات لليوتيوبرز. مرتب وسريع بتنفيذ المشاريع.">
-<script>document.documentElement.className += ' js intro-on'; window.addEventListener('error', function () { document.documentElement.className = ''; });</script>
+<script>try { if (localStorage.getItem('yz-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) {} document.documentElement.className += ' js intro-on'; window.addEventListener('error', function () { document.documentElement.className = ''; });</script>
 <style>
   :root {
     --cream: #F7F3E8;
@@ -886,6 +886,7 @@
     #call.open .call-icon::before { opacity: 0.35; }
     .flow-line, .coin, .coins::before, .coins::after, .wu { animation: none; }
     .flow-coin { display: none; }
+    .pkg-media img { animation: none; }
   }
 
   /* ===== تحسينات شاشة الموبايل ===== */
@@ -1013,6 +1014,252 @@
       padding: 14px 24px;
     }
   }
+  /* ===== العروض / الباقات ===== */
+  .pk-sub { max-width: 560px; margin: -20px 0 30px; font-size: 1.1rem; opacity: 0.85; }
+  .pk-tabs {
+    position: relative;
+    display: flex;
+    direction: rtl;
+    width: min(100%, 400px);
+    padding: 4px;
+    margin-bottom: 36px;
+    border: 1.5px solid rgba(74, 82, 48, 0.35);
+    border-radius: 999px;
+    background: rgba(74, 82, 48, 0.07);
+  }
+  .pk-tab-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: var(--olive);
+    box-shadow: 0 4px 14px rgba(52, 58, 32, 0.28);
+    transition: translate 0.5s var(--ease-fade);
+  }
+  .pk-tabs[data-active="short"] .pk-tab-thumb { translate: -100% 0; }
+  .pk-tab {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--olive);
+    font-family: var(--font-main);
+    font-weight: 800;
+    font-size: 1rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.35s ease;
+  }
+  .pk-tab[aria-selected="true"] { color: var(--cream); }
+  .pk-tab:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+
+  .pk-panel { display: none; }
+  .pk-panel.on { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+
+  .pkg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #FBF8EE;
+    border: 1.5px solid rgba(74, 82, 48, 0.28);
+    color: var(--text);
+    box-shadow: 0 12px 30px rgba(52, 58, 32, 0.1);
+  }
+  .pkg:hover { box-shadow: 0 0 0 2px var(--olive), 0 20px 44px rgba(52, 58, 32, 0.2); translate: 0 -6px; }
+  .pkg.elite {
+    background-color: var(--olive-dark);
+    background-image: radial-gradient(rgba(247, 243, 232, 0.075) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-color: rgba(247, 243, 232, 0.25);
+    color: var(--cream);
+  }
+  .pkg.elite:hover { box-shadow: 0 0 0 2px rgba(247, 243, 232, 0.7), 0 20px 44px rgba(52, 58, 32, 0.35); }
+
+  .pkg-media {
+    position: relative;
+    aspect-ratio: 1 / 1.08;
+    overflow: hidden;
+    background-color: #EFE9D6;
+    background-image:
+      radial-gradient(rgba(74, 82, 48, 0.1) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 58%, #FFFFFF 0%, #F3EEDD 52%, #E1DAC0 100%);
+    background-size: 20px 20px, auto;
+  }
+  .pkg.elite .pkg-media {
+    background-color: #2B3018;
+    background-image:
+      radial-gradient(rgba(247, 243, 232, 0.1) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 58%, #6B7646 0%, #454D2B 55%, #2B3018 100%);
+    background-size: 20px 20px, auto;
+  }
+  /* ظل خفيف تحت العلبة */
+  .pkg-media::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 46%;
+    height: 16px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(52, 58, 32, 0.32), transparent 70%);
+    pointer-events: none;
+  }
+  .pkg.elite .pkg-media::after { background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45), transparent 70%); }
+  .pkg-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pkg-ph svg { width: 64px; height: 64px; fill: rgba(74, 82, 48, 0.35); }
+  .pkg.elite .pkg-ph svg { fill: rgba(247, 243, 232, 0.6); }
+  /* العلبة: بتطفو بهدوء وبتكبر شوي لما توقف عليها */
+  .pkg-media img {
+    position: absolute;
+    inset: 46px 0 22px;
+    width: 100%;
+    height: calc(100% - 68px);
+    object-fit: contain;
+    z-index: 1;
+    filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.22));
+    animation: pkgFloat 4.8s ease-in-out infinite;
+    transition: scale 0.6s var(--ease-fade);
+  }
+  .pkg:hover .pkg-media img { scale: 1.06; }
+  .pkg:nth-child(2) .pkg-media img { animation-delay: 0.6s; }
+  .pkg:nth-child(3) .pkg-media img { animation-delay: 1.2s; }
+  @keyframes pkgFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  .pkg-lvl, .pkg-save {
+    position: absolute;
+    top: 14px;
+    z-index: 2;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .pkg-lvl { right: 14px; z-index: 3; background: rgba(247, 243, 232, 0.96); color: var(--olive-dark); box-shadow: 0 0 0 1px rgba(74, 82, 48, 0.25), 0 4px 12px rgba(52, 58, 32, 0.12); }
+  .pkg-save { left: 14px; z-index: 3; background: var(--olive-dark); color: var(--cream); box-shadow: 0 0 0 1.5px rgba(247, 243, 232, 0.55); }
+  .pkg.elite .pkg-save { background: var(--cream); color: var(--olive-dark); box-shadow: none; }
+
+  .pkg-body { display: flex; flex-direction: column; flex: 1; padding: 24px 24px 26px; }
+  .pkg-count { font-weight: 700; color: var(--olive); font-size: 1rem; }
+  .pkg-count b { font-size: 1.45rem; font-weight: 800; }
+  .pkg.elite .pkg-count { color: rgba(247, 243, 232, 0.85); }
+  .pkg-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+  .pkg-price .old {
+    font-weight: 700;
+    font-size: 1.1rem;
+    opacity: 0.55;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+  .pkg-price .now { font-weight: 800; font-size: 2.5rem; line-height: 1; color: var(--olive-dark); }
+  .pkg.elite .pkg-price .now { color: var(--cream); }
+  .pkg-price .per { font-weight: 700; font-size: 0.95rem; opacity: 0.75; }
+
+  .pkg-list { list-style: none; display: grid; gap: 11px; margin-bottom: 24px; flex: 1; align-content: start; }
+  .pkg-list li { position: relative; padding-right: 28px; font-weight: 600; font-size: 0.98rem; line-height: 1.6; }
+  .pkg-list li::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0.3em;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--olive) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.5 8.4l2.4 2.4 4.6-5' fill='none' stroke='%23F7F3E8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 100% no-repeat;
+  }
+  .pkg.elite .pkg-list li::before {
+    background: var(--cream) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.5 8.4l2.4 2.4 4.6-5' fill='none' stroke='%23343A20' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 100% no-repeat;
+  }
+  .pkg .btn { width: 100%; text-align: center; padding: 14px 20px; }
+
+  html[lang="en"] .pkg-list li { padding-right: 0; padding-left: 28px; }
+  html[lang="en"] .pkg-list li::before { right: auto; left: 0; }
+  html[lang="en"] .pk-tabs { margin-right: auto; margin-left: 0; }
+
+  @media (max-width: 900px) {
+    .pk-panel.on { grid-template-columns: 1fr; gap: 18px; max-width: 460px; }
+    .pkg-media { aspect-ratio: 5 / 4; }
+  }
+  @media (max-width: 760px) {
+    .pk-sub { margin: -14px 0 24px; font-size: 1.02rem; }
+    .pk-tabs { width: 100%; margin-bottom: 26px; }
+    .pk-tab { font-size: 0.92rem; padding: 10px 6px; }
+    .pkg-body { padding: 20px 20px 22px; }
+    .pkg-price .now { font-size: 2.2rem; }
+  }
+
+  /* ===== زر اللغة + نصوص الإنجليزي ===== */
+  .lang {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: none;
+    direction: rtl;
+    padding: 3px;
+    border: 1.5px solid rgba(247, 243, 232, 0.4);
+    border-radius: 999px;
+    background: rgba(247, 243, 232, 0.06);
+  }
+  .lang-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    right: 3px;
+    width: 46px;
+    border-radius: 999px;
+    background: var(--cream);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    transition: translate 0.5s var(--ease-fade);
+  }
+  html[lang="en"] .lang-thumb { translate: -100% 0; }
+  .lang button {
+    position: relative;
+    z-index: 1;
+    width: 46px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--cream);
+    font-family: var(--font-main);
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.35s ease;
+  }
+  .lang button[aria-pressed="true"] { color: var(--olive-dark); }
+  .lang button:not([aria-pressed="true"]):hover { color: #fff; }
+  .lang button:focus-visible { outline: 2px solid #8A9660; outline-offset: 2px; }
+
+  /* تبديل النصوص بتلاشي */
+  html.lang-fade [data-t] { opacity: 0 !important; transition: opacity 0.2s ease !important; transition-delay: 0s !important; }
+
+  /* الإنجليزي: نفس الشكل، بس النص نفسه بيمشي يسار لليمين */
+  html[lang="en"] [data-t], html[lang="en"] .fact { direction: ltr; }
+  html[lang="en"] .line { margin-right: auto; margin-left: 0; }
+  html[lang="en"] #contact .line { margin-left: auto; margin-right: auto; }
+  html[lang="en"] #hero h1 { letter-spacing: -0.5px; }
+
+  @media (max-width: 760px) {
+    .lang { margin-right: auto; padding: 2px; }
+    .lang-thumb { top: 2px; bottom: 2px; right: 2px; width: 38px; }
+    .lang button { width: 38px; height: 30px; font-size: 0.76rem; }
+  }
 </style>
 </head>
 <body class="tex-light">
@@ -1028,11 +1275,12 @@
     <a href="#hero" class="logo" aria-label="يزن"><img src="logo-header.png" alt="شعار يزن"></a>
     <nav>
       <span class="nav-ind" id="navInd"></span>
-      <a href="#about">نبذة عني</a>
-      <a href="#work">أعمالي</a>
-      <a href="#contact">تواصل</a>
-      <a href="#payment">طرق الدفع</a>
+      <a href="#about" data-t="nav_about">نبذة عني</a>
+      <a href="#work" data-t="nav_work">أعمالي</a>
+      <a href="#contact" data-t="nav_contact">تواصل</a>
+      <a href="#payment" data-t="nav_payment">طرق الدفع</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language"><span class="lang-thumb"></span><button type="button" data-lang="ar" aria-pressed="true">ع</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <div class="progress"><i id="progress"></i></div>
@@ -1041,12 +1289,12 @@
 <!-- ===== الافتتاح ===== -->
 <section id="hero" class="tex-light">
   <div class="wrap">
-    <p class="small">مونتير فيديو</p>
-    <h1>أنا يزن</h1>
-    <p>أحوّل لقطاتك لفيديوهات مرتبة، سريعة التسليم، وجاهزة للنشر على يوتيوب.</p>
+    <p class="small" data-t="hero_small">مونتير فيديو</p>
+    <h1 data-t="hero_h1">أنا يزن</h1>
+    <p data-t="hero_p">أحوّل لقطاتك لفيديوهات مرتبة، سريعة التسليم، وجاهزة للنشر على يوتيوب.</p>
     <div class="hero-actions">
-      <a class="btn" href="#work">شاهد أعمالي</a>
-      <a class="btn ghost" href="#contact">تواصل معي</a>
+      <a class="btn" href="#work" data-t="hero_b1">شاهد أعمالي</a>
+      <a class="btn ghost" href="#contact" data-t="hero_b2">تواصل معي</a>
     </div>
     <div class="scroll-hint">↓</div>
   </div>
@@ -1058,15 +1306,15 @@
     <div class="stats-grid">
       <div class="stat">
         <div class="stat-num"><span class="count" data-target="50">50</span><span class="plus">+</span></div>
-        <span class="stat-label">مشروع منفّذ</span>
+        <span class="stat-label" data-t="st1">مشروع منفّذ</span>
       </div>
       <div class="stat">
         <div class="stat-num"><span class="count" data-target="10">10</span><span class="plus">+</span></div>
-        <span class="stat-label">عميل اشتغلت معهم</span>
+        <span class="stat-label" data-t="st2">عميل اشتغلت معهم</span>
       </div>
       <div class="stat">
         <div class="stat-num"><span class="count" data-target="1000000">1,000,000</span><span class="plus">+</span></div>
-        <span class="stat-label">مشاهدة لأعمالي</span>
+        <span class="stat-label" data-t="st3">مشاهدة لأعمالي</span>
       </div>
     </div>
   </div>
@@ -1075,18 +1323,18 @@
 <!-- ===== نبذة عني ===== -->
 <section id="about" class="tex-olive">
   <div class="wrap">
-    <span class="label">نبذة عني</span>
-    <h2>مونتير يهتم بالتفاصيل</h2>
+    <span class="label" data-t="ab_label">نبذة عني</span>
+    <h2 data-t="ab_h2">مونتير يهتم بالتفاصيل</h2>
     <div class="line"></div>
     <div class="about-grid">
       <div>
-        <p>أنا يزن، مونتير فيديو أشتغل على فيديوهات اليوتيوبرز من حوالي سنتين.</p>
-        <p>أسلوبي بالشغل مرتب وسريع بتنفيذ المشاريع، لأن وقتك مهم وجودة المحتوى أهم.</p>
+        <p data-t="ab_p1">أنا يزن، مونتير فيديو أشتغل على فيديوهات اليوتيوبرز من حوالي سنتين.</p>
+        <p data-t="ab_p2">أسلوبي بالشغل مرتب وسريع بتنفيذ المشاريع، لأن وقتك مهم وجودة المحتوى أهم.</p>
       </div>
       <div class="facts">
-        <div class="fact"><strong>سنتين</strong><span>خبرة بالمونتاج</span></div>
-        <div class="fact"><strong>يوتيوبرز</strong><span>تخصصي الأساسي</span></div>
-        <div class="fact"><strong>مرتب وسريع</strong><span>أسلوبي بالتنفيذ</span></div>
+        <div class="fact"><strong data-t="f1a">سنتين</strong><span data-t="f1b">خبرة بالمونتاج</span></div>
+        <div class="fact"><strong data-t="f2a">يوتيوبرز</strong><span data-t="f2b">تخصصي الأساسي</span></div>
+        <div class="fact"><strong data-t="f3a">مرتب وسريع</strong><span data-t="f3b">أسلوبي بالتنفيذ</span></div>
       </div>
     </div>
   </div>
@@ -1095,8 +1343,8 @@
 <!-- ===== أعمالي ===== -->
 <section id="work" class="tex-light">
   <div class="wrap">
-    <span class="label">أعمالي</span>
-    <h2>اخر اعمالي</h2>
+    <span class="label" data-t="wk_label">أعمالي</span>
+    <h2 data-t="wk_h2">اخر اعمالي</h2>
     <div class="line"></div>
     <div class="grid" id="videos"></div>
   </div>
@@ -1105,25 +1353,133 @@
 <!-- ===== تواصل ===== -->
 <section id="contact" class="tex-cream-deep">
   <div class="wrap">
-    <span class="label">تواصل</span>
-    <h2>خلينا نشتغل سوا</h2>
+    <span class="label" data-t="ct_label">تواصل</span>
+    <h2 data-t="ct_h2">خلينا نشتغل سوا</h2>
     <div class="line"></div>
-    <p>عندك مشروع؟ راسلني على واتساب ونحكي بالتفاصيل.</p>
-    <a class="btn" href="https://wa.me/963990564362" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+    <p data-t="ct_p">عندك مشروع؟ راسلني على واتساب ونحكي بالتفاصيل.</p>
+    <a class="btn" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-t="ct_btn">تواصل عبر واتساب</a>
+  </div>
+</section>
+
+<!-- ===== العروض / اختر باقتك ===== -->
+<section id="packages" class="tex-light">
+  <div class="wrap">
+    <span class="label" data-t="pk_label">العروض</span>
+    <h2 data-t="pk_h2">اختر باقتك</h2>
+    <div class="line"></div>
+    <p class="pk-sub" data-t="pk_sub">باقات شهرية بأسعار مخفّضة، اختر الأنسب لمحتواك.</p>
+
+    <div class="pk-tabs" data-active="long" role="tablist">
+      <span class="pk-tab-thumb"></span>
+      <button type="button" class="pk-tab" role="tab" data-kind="long" aria-selected="true" data-t="tab_long">المحتوى الطويل</button>
+      <button type="button" class="pk-tab" role="tab" data-kind="short" aria-selected="false" data-t="tab_short">المحتوى القصير</button>
+    </div>
+
+    <!-- المحتوى الطويل -->
+    <div class="pk-panel on" data-kind="long">
+      <article class="pkg">
+        <div class="pkg-media">
+          <span class="pkg-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 3.5v7l6-3.5-6-3.5z"/></svg></span>
+          <img src="pkg-long-1.webp" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <span class="pkg-lvl" data-t="lvl0">متوسط</span>
+          <span class="pkg-save"><span data-t="pkg_save">وفّر</span> <b dir="ltr">$50</b></span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-count"><b dir="ltr">5–10</b> <span data-t="cl_long">مقاطع شهرياً</span></div>
+          <div class="pkg-price"><s class="old" dir="ltr">$450</s><span class="now" dir="ltr">$400</span><span class="per" data-t="per_card">/ شهرياً</span></div>
+          <ul class="pkg-list"><li data-t="f_clean">مونتاج مرتب ونظيف</li><li data-t="f_simple">تفاصيل بسيطة بدون تعقيد</li><li data-t="f_beg">مناسب للمبتدئين</li></ul>
+          <a class="btn" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-pkg="L1" data-t="pkg_btn">اختر هذه الباقة</a>
+        </div>
+      </article>
+      <article class="pkg">
+        <div class="pkg-media">
+          <span class="pkg-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 3.5v7l6-3.5-6-3.5z"/></svg></span>
+          <img src="pkg-long-2.webp" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <span class="pkg-lvl" data-t="lvl1">قوي</span>
+          <span class="pkg-save"><span data-t="pkg_save">وفّر</span> <b dir="ltr">$100</b></span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-count"><b dir="ltr">5–10</b> <span data-t="cl_long">مقاطع شهرياً</span></div>
+          <div class="pkg-price"><s class="old" dir="ltr">$900</s><span class="now" dir="ltr">$800</span><span class="per" data-t="per_card">/ شهرياً</span></div>
+          <ul class="pkg-list"><li data-t="f_story">Storytelling احترافي</li><li data-t="f_more">تفاصيل أكثر بالمونتاج</li><li data-t="f_grow_l">مناسب لمن يريد الانتشار السريع وبناء هوية</li></ul>
+          <a class="btn" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-pkg="L2" data-t="pkg_btn">اختر هذه الباقة</a>
+        </div>
+      </article>
+      <article class="pkg elite">
+        <div class="pkg-media">
+          <span class="pkg-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 3.5v7l6-3.5-6-3.5z"/></svg></span>
+          <img src="pkg-long-3.webp" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <span class="pkg-lvl" data-t="lvl2">احترافي جداً</span>
+          <span class="pkg-save"><span data-t="pkg_save">وفّر</span> <b dir="ltr">$100</b></span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-count"><b dir="ltr">3–5</b> <span data-t="cl_long">مقاطع شهرياً</span></div>
+          <div class="pkg-price"><s class="old" dir="ltr">$1100</s><span class="now" dir="ltr">$1000</span><span class="per" data-t="per_card">/ شهرياً</span></div>
+          <ul class="pkg-list"><li data-t="f_all">كل ما سبق وأكثر</li><li data-t="f_3d">مؤثرات ثلاثية الأبعاد (3D)</li><li data-t="f_ai">أدوات ذكاء اصطناعي أكثر تطوراً</li><li data-t="f_elite_l">مناسب للشركات وصناع المحتوى الباحثين عن شيء استثنائي</li></ul>
+          <a class="btn light" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-pkg="L3" data-t="pkg_btn">اختر هذه الباقة</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- المحتوى القصير -->
+    <div class="pk-panel" data-kind="short">
+      <article class="pkg">
+        <div class="pkg-media">
+          <span class="pkg-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 3.5v7l6-3.5-6-3.5z"/></svg></span>
+          <img src="pkg-short-1.webp" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <span class="pkg-lvl" data-t="lvl0">متوسط</span>
+          <span class="pkg-save"><span data-t="pkg_save">وفّر</span> <b dir="ltr">$50</b></span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-count"><b dir="ltr">15–20</b> <span data-t="cl_short">مقطع شهرياً</span></div>
+          <div class="pkg-price"><s class="old" dir="ltr">$450</s><span class="now" dir="ltr">$400</span><span class="per" data-t="per_card">/ شهرياً</span></div>
+          <ul class="pkg-list"><li data-t="f_clean">مونتاج مرتب ونظيف</li><li data-t="f_simple">تفاصيل بسيطة بدون تعقيد</li><li data-t="f_beg">مناسب للمبتدئين</li></ul>
+          <a class="btn" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-pkg="S1" data-t="pkg_btn">اختر هذه الباقة</a>
+        </div>
+      </article>
+      <article class="pkg">
+        <div class="pkg-media">
+          <span class="pkg-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 3.5v7l6-3.5-6-3.5z"/></svg></span>
+          <img src="pkg-short-2.webp" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <span class="pkg-lvl" data-t="lvl1">قوي</span>
+          <span class="pkg-save"><span data-t="pkg_save">وفّر</span> <b dir="ltr">$100</b></span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-count"><b dir="ltr">15–20</b> <span data-t="cl_short">مقطع شهرياً</span></div>
+          <div class="pkg-price"><s class="old" dir="ltr">$700</s><span class="now" dir="ltr">$600</span><span class="per" data-t="per_card">/ شهرياً</span></div>
+          <ul class="pkg-list"><li data-t="f_more">تفاصيل أكثر بالمونتاج</li><li data-t="f_story2">سرد قصصي أفضل</li><li data-t="f_identity">بناء هوية لمحتواك</li><li data-t="f_grow_s">مناسب لمن يريد الانتشار بسرعة فائقة</li></ul>
+          <a class="btn" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-pkg="S2" data-t="pkg_btn">اختر هذه الباقة</a>
+        </div>
+      </article>
+      <article class="pkg elite">
+        <div class="pkg-media">
+          <span class="pkg-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 3.5v7l6-3.5-6-3.5z"/></svg></span>
+          <img src="pkg-short-3.webp" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <span class="pkg-lvl" data-t="lvl2">احترافي جداً</span>
+          <span class="pkg-save"><span data-t="pkg_save">وفّر</span> <b dir="ltr">$100</b></span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-count"><b dir="ltr">10–15</b> <span data-t="cl_short">مقطع شهرياً</span></div>
+          <div class="pkg-price"><s class="old" dir="ltr">$1100</s><span class="now" dir="ltr">$1000</span><span class="per" data-t="per_card">/ شهرياً</span></div>
+          <ul class="pkg-list"><li data-t="f_all">كل ما سبق وأكثر</li><li data-t="f_ai">أدوات ذكاء اصطناعي أكثر تطوراً</li><li data-t="f_3d">مؤثرات ثلاثية الأبعاد (3D)</li><li data-t="f_elite_s">مناسب للشركات وصناع المحتوى الباحثين عن التميّز</li></ul>
+          <a class="btn light" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-pkg="S3" data-t="pkg_btn">اختر هذه الباقة</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
 <!-- ===== طرق الدفع ===== -->
 <section id="payment" class="tex-olive">
   <div class="wrap">
-    <span class="label">طرق الدفع</span>
-    <h2>ادفع بالطريقة اللي تريحك</h2>
+    <span class="label" data-t="pay_label">طرق الدفع</span>
+    <h2 data-t="pay_h2">ادفع بالطريقة اللي تريحك</h2>
     <div class="line"></div>
     <div class="pay-grid">
 
       <div class="pay-card">
         <div class="flow" aria-hidden="true">
-          <div class="node"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg></span>أنت</div>
+          <div class="node"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg></span><span data-t="you">أنت</span></div>
           <div class="flow-track"><span class="flow-line"></span><span class="flow-coin"></span></div>
           <!-- دائرة ويسترن يونيون: لو حطيت الشعار الرسمي بملف اسمه western-union.png جنب index.html بيحل مكان الرسم -->
           <div class="wu">
@@ -1131,31 +1487,31 @@
             <img src="western-union.png" alt="Western Union" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
           </div>
           <div class="flow-track"><span class="flow-line"></span><span class="flow-coin c2"></span></div>
-          <div class="node"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg></span>يزن</div>
+          <div class="node"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></svg></span><span data-t="me">يزن</span></div>
         </div>
-        <h3>ويسترن يونيون</h3>
-        <p>حوالة مالية من أي بلد، بتوصلني مباشرة.</p>
-        <div class="pay-tags"><span>تحويل مباشر</span><span>من أي بلد</span></div>
+        <h3 data-t="wu_h">ويسترن يونيون</h3>
+        <p data-t="wu_p">حوالة مالية من أي بلد، بتوصلني مباشرة.</p>
+        <div class="pay-tags"><span data-t="wu_t1">تحويل مباشر</span><span data-t="wu_t2">من أي بلد</span></div>
       </div>
 
       <div class="pay-card">
         <div class="coins" aria-hidden="true">
           <span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="USDT"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#fff" d="M17.922 17.383v-.002c-.11.008-.677.042-1.942.042-1.01 0-1.721-.03-1.971-.042v.003c-3.888-.171-6.79-.848-6.79-1.658 0-.809 2.902-1.486 6.79-1.66v2.644c.254.018.982.061 1.988.061 1.207 0 1.812-.05 1.925-.06v-2.643c3.88.173 6.775.85 6.775 1.658 0 .81-2.895 1.485-6.775 1.657m0-3.59v-2.366h5.414V7.819H8.595v3.608h5.414v2.365c-4.4.202-7.709 1.074-7.709 2.118 0 1.044 3.309 1.915 7.709 2.118v7.582h3.913v-7.584c4.393-.202 7.694-1.073 7.694-2.116 0-1.043-3.301-1.914-7.694-2.117"/></svg></span>
         </div>
-        <h3>عملة رقمية: USDT</h3>
-        <p>ادفع بعملة USDT الرقمية.</p>
+        <h3 data-t="us_h">عملة رقمية: USDT</h3>
+        <p data-t="us_p">ادفع بعملة USDT الرقمية.</p>
         <div class="pay-tags"><span>USDT</span></div>
       </div>
 
     </div>
     <div class="pay-cta">
-      <p>مو متأكد أي طريقة تناسبك؟ راسلني ونتفق.</p>
-      <a class="btn light" href="https://wa.me/963990564362" target="_blank" rel="noopener">اتفق معي على طريقة الدفع</a>
+      <p data-t="cta_p">مو متأكد أي طريقة تناسبك؟ راسلني ونتفق.</p>
+      <a class="btn light" href="https://wa.me/963990564362" target="_blank" rel="noopener" data-t="cta_btn">اتفق معي على طريقة الدفع</a>
     </div>
   </div>
 </section>
 
-<footer class="tex-olive-dark">© يزن</footer>
+<footer class="tex-olive-dark" data-t="foot">© يزن</footer>
 
 <!-- ===== المشغّل ===== -->
 <div id="player" aria-hidden="true">
@@ -1253,7 +1609,7 @@
       const progress = document.getElementById('progress');
 
       // 1) العناصر اللي بتظهر بحركة
-      const SEL = '.small, .label, h1, h2, .line, #hero p, #contact p, .about-grid p, .fact, .stat, .video, .hero-actions, .scroll-hint, #contact .btn, .pay-card, .pay-cta';
+      const SEL = '.small, .label, h1, h2, .line, #hero p, #contact p, .about-grid p, .fact, .stat, .video, .hero-actions, .scroll-hint, #contact .btn, .pay-card, .pay-cta, .pkg, .pk-sub, .pk-tabs';
       const items = [];
       document.querySelectorAll('section .wrap').forEach(function (wrap) {
         wrap.querySelectorAll(SEL).forEach(function (el, i) {
@@ -1261,6 +1617,11 @@
           el.style.setProperty('--i', Math.min(i, 12));
           items.push(el);
         });
+      });
+
+      // ترتيب ظهور بطاقات العروض: كل لوحة تبدأ من الأول
+      document.querySelectorAll('.pk-panel').forEach(function (pn) {
+        pn.querySelectorAll('.pkg').forEach(function (c, i) { c.style.setProperty('--i', i); });
       });
 
       // 2) عدّاد الأرقام
@@ -1334,7 +1695,7 @@
         setTimeout(function () { intro.remove(); }, 1600);
       }
       function runIntro() {
-        const words = INTRO_TEXT.split(' ');
+        const words = introText().split(' ');
         const total = 500 + words.length * WORD_DELAY + 1100 + HOLD;
         words.forEach(function (w, n) {
           const s = document.createElement('span');
@@ -1428,7 +1789,7 @@
         const to = dir === 'down' ? '-100%' : '100%';
         const lab = sec.querySelector('.label');
         const EASE = 'cubic-bezier(0.77, 0, 0.18, 1)';
-        curtainText.textContent = lab ? lab.textContent.trim() : 'يزن';
+        curtainText.textContent = lab ? lab.textContent.trim() : tr('brand');
         curtain.style.transform = 'translateY(' + from + ')';
         curtain.style.visibility = 'visible';
 
@@ -1514,7 +1875,8 @@
       }
       function openCall(url) {
         callLink.href = url;
-        callMsg.textContent = 'رح تنفتح محادثة مع يزن بعد لحظات';
+        applyCallText();
+        callMsg.textContent = tr('call_msg');
         callBar.style.transition = 'none';
         callBar.style.width = '0';
         void callBar.offsetWidth;
@@ -1530,7 +1892,7 @@
             w.opener = null;
             setTimeout(closeCall, 700);
           } else {
-            callMsg.textContent = 'المتصفح منع الفتح التلقائي، اضغط الزر تحت';
+            callMsg.textContent = tr('call_blocked');
           }
         }, CALL_DELAY);
       }
@@ -1543,6 +1905,7 @@
         a.addEventListener('click', function (e) {
           e.preventDefault();
           openCall(a.href);
+          if (a.dataset.pkg) callMsg.textContent = tr('call_pkg') + ' ' + pkgName(a.dataset.pkg);
         });
       });
 
@@ -1563,6 +1926,179 @@
       document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
       window.addEventListener('resize', function () { if (window.innerWidth > 760) setMenu(false); });
+
+      // 9) تبديل اللغة عربي / إنجليزي
+      // الترجمة الإنجليزية كلها هون، عدّل أي جملة مباشرة
+      const I18N = {
+        ar: {},
+        en: {
+                "nav_about": "About Me",
+                "nav_work": "My Work",
+                "nav_contact": "Contact",
+                "nav_payment": "Payment",
+                "hero_small": "Video Editor",
+                "hero_h1": "I'm Yazan",
+                "hero_p": "I turn your footage into well-organized videos, delivered fast and ready to publish on YouTube.",
+                "hero_b1": "See My Work",
+                "hero_b2": "Contact Me",
+                "st1": "Projects Completed",
+                "st2": "Clients Worked With",
+                "st3": "Views on My Work",
+                "ab_label": "About Me",
+                "ab_h2": "A Detail-Oriented Editor",
+                "ab_p1": "I'm Yazan, a video editor working on YouTubers' videos for about two years.",
+                "ab_p2": "My work style is organized and fast at delivering projects, because your time matters and content quality matters even more.",
+                "f1a": "2 Years",
+                "f1b": "Editing experience",
+                "f2a": "YouTubers",
+                "f2b": "My main focus",
+                "f3a": "Organized & Fast",
+                "f3b": "My work style",
+                "wk_label": "My Work",
+                "wk_h2": "Latest Work",
+                "ct_label": "Contact",
+                "ct_h2": "Let's Work Together",
+                "ct_p": "Got a project? Message me on WhatsApp and we'll go over the details.",
+                "ct_btn": "Contact via WhatsApp",
+                "pay_label": "Payment Methods",
+                "pay_h2": "Pay the Way That's Easiest for You",
+                "you": "You",
+                "me": "Yazan",
+                "wu_h": "Western Union",
+                "wu_p": "A money transfer from any country, reaching me directly.",
+                "wu_t1": "Direct transfer",
+                "wu_t2": "From any country",
+                "us_h": "Cryptocurrency: USDT",
+                "us_p": "Pay with the USDT digital currency.",
+                "cta_p": "Not sure which method suits you? Message me and we'll sort it out.",
+                "cta_btn": "Arrange Payment With Me",
+                "foot": "© Yazan",
+                "intro": "Welcome, let's turn your footage into a story worth watching",
+                "title": "Yazan | Video Editor",
+                "brand": "Yazan",
+                "call_h": "Opening WhatsApp",
+                "call_msg": "A chat with Yazan will open in a moment",
+                "call_btn": "Open WhatsApp Now",
+                "call_blocked": "Your browser blocked auto-open, tap the button below",
+                "pk_label": "Offers",
+                "pk_h2": "Choose Your Package",
+                "pk_sub": "Monthly packages at discounted prices. Pick the one that fits your content.",
+                "tab_long": "Long-form",
+                "tab_short": "Short-form",
+                "pkg_btn": "Choose This Package",
+                "pkg_save": "Save",
+                "per_card": "/ month",
+                "lvl0": "Standard",
+                "lvl1": "Advanced",
+                "lvl2": "Elite",
+                "cl_long": "videos / month",
+                "cl_short": "clips / month",
+                "f_clean": "Clean, well-organized editing",
+                "f_simple": "Simple details, no complexity",
+                "f_beg": "Great for beginners",
+                "f_story": "Professional storytelling",
+                "f_more": "More detail in every edit",
+                "f_grow_l": "For creators who want to grow fast and build an identity",
+                "f_story2": "Stronger storytelling",
+                "f_identity": "Building an identity for your content",
+                "f_grow_s": "For creators who want to blow up fast",
+                "f_all": "Everything above, and more",
+                "f_3d": "3D effects",
+                "f_ai": "More advanced AI tools",
+                "f_elite_l": "For companies and creators seeking something exceptional",
+                "f_elite_s": "For companies and creators who want to stand out",
+                "type_long": "Long-form content",
+                "type_short": "Short-form content",
+                "per_month": "per month",
+                "msg_hi": "Hi Yazan,",
+                "msg_pkg": "I'd like to order the package:",
+                "msg_count": "Number of videos",
+                "msg_price": "Price",
+                "msg_end": "I'd like the details and how to get started.",
+                "call_pkg": "A chat with Yazan will open about:"
+      }
+      };
+      const tEls = Array.from(document.querySelectorAll('[data-t]'));
+      tEls.forEach(function (el) { I18N.ar[el.dataset.t] = el.textContent; });
+      I18N.ar.intro = INTRO_TEXT;
+      I18N.ar.title = document.title;
+      I18N.ar.brand = 'يزن';
+      I18N.ar.call_h = 'جاري فتح واتساب';
+      I18N.ar.call_msg = 'رح تنفتح محادثة مع يزن بعد لحظات';
+      I18N.ar.call_btn = 'افتح واتساب الآن';
+      I18N.ar.call_blocked = 'المتصفح منع الفتح التلقائي، اضغط الزر تحت';
+      I18N.ar.type_long = 'المحتوى الطويل';
+      I18N.ar.type_short = 'المحتوى القصير';
+      I18N.ar.per_month = 'شهرياً';
+      I18N.ar.msg_hi = 'مرحباً يزن،';
+      I18N.ar.msg_pkg = 'حابب أطلب العرض:';
+      I18N.ar.msg_count = 'عدد المقاطع';
+      I18N.ar.msg_price = 'السعر';
+      I18N.ar.msg_end = 'بدي أعرف التفاصيل وكيف نبدأ.';
+      I18N.ar.call_pkg = 'رح تنفتح محادثة مع يزن بخصوص:';
+
+      let LANG = root.lang === 'en' ? 'en' : 'ar';
+      function tr(k) { return (I18N[LANG] && I18N[LANG][k]) || I18N.ar[k] || ''; }
+      function introText() { return tr('intro'); }
+
+      // العروض: كل باقة بتجهّز رسالة واتساب جاهزة على حسب اللي اختاره الزائر
+      const WA_NUM = '963990564362';
+      const PKGS = {
+        L1: { k: 'long',  l: 0, n: '5–10',  p: 400 },
+        L2: { k: 'long',  l: 1, n: '5–10',  p: 800 },
+        L3: { k: 'long',  l: 2, n: '3–5',   p: 1000 },
+        S1: { k: 'short', l: 0, n: '15–20', p: 400 },
+        S2: { k: 'short', l: 1, n: '15–20', p: 600 },
+        S3: { k: 'short', l: 2, n: '10–15', p: 1000 }
+      };
+      const pkgLinks = Array.from(document.querySelectorAll('[data-pkg]'));
+      function pkgName(id) { const d = PKGS[id]; return tr('type_' + d.k) + ' - ' + tr('lvl' + d.l); }
+      function pkgText(id) {
+        const d = PKGS[id];
+        return tr('msg_hi') + '\n' + tr('msg_pkg') + ' *' + pkgName(id) + '*\n' +
+          '• ' + tr('msg_count') + ': ' + d.n + ' ' + tr('per_month') + '\n' +
+          '• ' + tr('msg_price') + ': $' + d.p + ' ' + tr('per_month') + '\n\n' + tr('msg_end');
+      }
+      function updatePkgLinks() {
+        pkgLinks.forEach(function (a) {
+          a.href = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(pkgText(a.dataset.pkg));
+        });
+      }
+      function applyCallText() {
+        callBox.querySelector('h3').textContent = tr('call_h');
+        callLink.textContent = tr('call_btn');
+      }
+      const langBtns = Array.from(document.querySelectorAll('.lang button'));
+      function render() {
+        tEls.forEach(function (el) { el.textContent = tr(el.dataset.t); });
+        document.title = tr('title');
+        root.lang = LANG;
+        langBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === LANG ? 'true' : 'false'); });
+        updatePkgLinks();
+        applyCallText();
+        requestAnimationFrame(function () { moveInd(activeLink); });
+      }
+      function setLang(l) {
+        if (l === LANG) return;
+        LANG = l;
+        try { localStorage.setItem('yz-lang', l); } catch (e) {}
+        if (reduce) { render(); return; }
+        root.classList.add('lang-fade');
+        setTimeout(function () { render(); root.classList.remove('lang-fade'); }, 200);
+      }
+      langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+      render();
+
+      // 10) تبويب العروض: محتوى طويل / محتوى قصير
+      const pkTabs = document.querySelector('.pk-tabs');
+      const pkBtns = Array.from(document.querySelectorAll('.pk-tab'));
+      const pkPanels = Array.from(document.querySelectorAll('.pk-panel'));
+      function setPk(kind) {
+        pkTabs.dataset.active = kind;
+        pkBtns.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.kind === kind ? 'true' : 'false'); });
+        pkPanels.forEach(function (pn) { pn.classList.toggle('on', pn.dataset.kind === kind); });
+      }
+      pkBtns.forEach(function (b) { b.addEventListener('click', function () { setPk(b.dataset.kind); }); });
 
       runIntro();
     } catch (err) {
